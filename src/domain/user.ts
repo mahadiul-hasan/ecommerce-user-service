@@ -13,8 +13,12 @@ export interface UserProfile {
   /** Identity id issued by auth-service; this service never stores passwords. */
   userId: string;
   displayName: string;
+  /** Contact email mirrored from auth-service (proto UserProfile.email). */
+  email: string;
   phone: string | null;
   avatarMediaId: string | null;
+  /** Public avatar URL (proto UserProfile.avatar_url). */
+  avatarUrl: string | null;
   role: PlatformRole;
   createdAt: Date;
   updatedAt: Date;
@@ -26,10 +30,14 @@ export interface Address {
   label: string; // e.g. "Home", "Office"
   recipientName: string;
   phone: string;
-  line1: string;
-  line2: string | null;
-  city: string;
+  /** Legacy columns; streetAddress/area/division are the proto fields. */
+  line1?: string;
+  line2?: string | null;
+  city?: string;
+  division: string;
   district: string;
+  area: string;
+  streetAddress: string;
   postalCode: string | null;
   isDefault: boolean;
 }
